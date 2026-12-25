@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb6e6"/><stop offset=".7" stop-color="#d8eef9"/><stop offset="1" stop-color="#f6efe0"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc46a"/><stop offset="1" stop-color="#5d9a3e"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="600" height="800" fill="url(#s)"/><g fill="#fff" opacity=".9" filter="url(#b)"><ellipse cx="120" cy="140" rx="110" ry="34"/><ellipse cx="470" cy="210" rx="130" ry="38"/></g>
+<path d="M80 380 L300 260 L520 380Z" fill="#923685"/><rect x="90" y="380" width="420" height="30" fill="#e9dfeb"/>
+<rect x="100" y="410" width="400" height="230" fill="#f4efe6"/><g fill="#e2d8c8"><rect x="130" y="420" width="22" height="220"/>
+<rect x="200" y="420" width="22" height="220"/>
+<rect x="270" y="420" width="22" height="220"/>
+<rect x="340" y="420" width="22" height="220"/>
+<rect x="410" y="420" width="22" height="220"/>
+<rect x="470" y="420" width="22" height="220"/></g>
+<rect x="268" y="540" width="64" height="100" rx="30" fill="#4d1d47"/><circle cx="300" cy="330" r="22" fill="#fff"/><path d="M300 316 V330 L310 336" stroke="#4d1d47" stroke-width="4" fill="none"/>
+<circle cx="40" cy="600" r="50" fill="#5d9a3e"/><circle cx="560" cy="590" r="56" fill="#6fa94a"/><path d="M0 640 C150 600 300 630 600 600 V800 H0Z" fill="url(#g)"/><g fill="#fff"><circle cx="60" cy="720" r="5"/><circle cx="140" cy="760" r="4"/><circle cx="480" cy="730" r="5"/><circle cx="540" cy="770" r="4"/></g><g fill="#f3c74a"><circle cx="90" cy="750" r="4"/><circle cx="510" cy="700" r="4"/></g></svg>

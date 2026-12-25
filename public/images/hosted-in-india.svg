@@ -1,0 +1,14 @@
+<svg width="420" height="320" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" font-family="Inter,Segoe UI,Arial,sans-serif">
+<defs><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#4d1d47" flood-opacity=".16"/></filter>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#923685"/><stop offset="1" stop-color="#0073a0"/></linearGradient></defs>
+<circle cx="210" cy="160" r="140" fill="#f3eaf4"/><circle cx="210" cy="160" r="100" fill="none" stroke="#d6a0cc" stroke-dasharray="4 8" stroke-width="2"/>
+<g filter="url(#s)"><rect x="120" y="96" width="180" height="40" rx="10" fill="#fff"/><rect x="120" y="144" width="180" height="40" rx="10" fill="#fff"/><rect x="120" y="192" width="180" height="40" rx="10" fill="#fff"/></g>
+<g fill="#0073a0"><circle cx="142" cy="116" r="5"/><circle cx="142" cy="164" r="5"/><circle cx="142" cy="212" r="5"/></g>
+<g fill="#ece4ee"><rect x="160" y="111" width="90" height="10" rx="5"/><rect x="160" y="159" width="70" height="10" rx="5"/><rect x="160" y="207" width="100" height="10" rx="5"/></g>
+<path d="M300 60c-26 0-44 20-44 42 0 32 44 70 44 70s44-38 44-70c0-22-18-42-44-42z" fill="url(#g)" filter="url(#s)"/>
+<circle cx="300" cy="102" r="22" fill="#fff"/>
+<g><rect x="286" y="90" width="28" height="8" fill="#ff9933"/><rect x="286" y="98" width="28" height="8" fill="#fff" stroke="#eee" stroke-width=".5"/><rect x="286" y="106" width="28" height="8" fill="#138808"/><circle cx="300" cy="102" r="3" fill="none" stroke="#000080" stroke-width="1.2"/></g>
+<g filter="url(#s)"><path d="M90 200l34 14v28c0 20-16 34-34 40-18-6-34-20-34-40v-28z" fill="#923685"/></g>
+<path d="M76 240l10 10 18-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="292" text-anchor="middle" font-size="18" font-weight="700" fill="#2f0f2b">Hosted in India</text>
+</svg>

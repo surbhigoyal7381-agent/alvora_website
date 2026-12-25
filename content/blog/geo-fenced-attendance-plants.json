@@ -1,0 +1,15 @@
+{
+  "slug": "geo-fenced-attendance-plants",
+  "title": "Geo-fenced attendance for plants and branches: what it fixes, and what it does not",
+  "category": "Attendance",
+  "status": "Published",
+  "date": "2026-11-12",
+  "author": "Alvora team",
+  "cover": "teal",
+  "excerpt": "Mobile check-in with a geo-fence solves proxy attendance at branches. It does not replace good shift rules. Here is how to roll it out fairly.",
+  "body": "Geo-fenced attendance lets an employee check in from their phone only when they are inside the boundary of their plant or branch. For companies with many locations, it removes the need for a biometric device at every site.\n\n## What it fixes\n\n- Proxy attendance at remote branches\n- Paper registers that reach HR a week late\n- Disputes about who was on site\n\n## What it does not fix\n\nIt does not fix unclear shift rules, late-mark policies that differ by plant, or managers who approve corrections without checking. Write those rules down first.\n\n## Rolling it out fairly\n\nTell employees what location data is used for and when it is collected: at check-in and check-out only. Allow a correction request with a reason for days when the phone or network fails.",
+  "tags": "attendance, geo-fencing",
+  "keyword": "geo-fenced attendance",
+  "seoTitle": "Geo-fenced attendance for plants and branches in India",
+  "metaDescription": "What geo-fenced mobile attendance fixes for multi-location Indian companies, what it does not, and how to roll it out fairly."
+}

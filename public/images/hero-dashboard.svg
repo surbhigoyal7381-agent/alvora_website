@@ -1,0 +1,30 @@
+<svg width="800" height="540" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" font-family="Inter,Segoe UI,Arial,sans-serif">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#923685"/><stop offset=".5" stop-color="#594e90"/><stop offset="1" stop-color="#0073a0"/></linearGradient>
+<filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#4d1d47" flood-opacity=".18"/></filter></defs>
+<rect x="20" y="20" width="760" height="500" rx="22" fill="#fff" filter="url(#s)"/>
+<rect x="20" y="20" width="760" height="44" rx="22" fill="#f4edf5"/><rect x="20" y="44" width="760" height="20" fill="#f4edf5"/>
+<circle cx="50" cy="42" r="6" fill="#e7a3a3"/><circle cx="70" cy="42" r="6" fill="#f1cf8a"/><circle cx="90" cy="42" r="6" fill="#9fd5b3"/>
+<rect x="300" y="32" width="200" height="20" rx="10" fill="#fff"/><text x="400" y="46" font-size="11" fill="#8a7f8c" text-anchor="middle">app.alvoraa.co</text>
+<rect x="20" y="64" width="150" height="456" fill="#2f0f2b"/><rect x="20" y="490" width="150" height="30" rx="0" fill="#2f0f2b"/>
+<text x="42" y="100" font-size="17" font-weight="800" fill="#fff" letter-spacing="1">ALVORA</text>
+<g fill="#ffffff" opacity=".9" font-size="12.5"><rect x="34" y="124" width="122" height="30" rx="8" fill="#923685"/><text x="48" y="144">Performance</text>
+<text x="48" y="182" opacity=".7">Goals</text><text x="48" y="214" opacity=".7">Evidence</text><text x="48" y="246" opacity=".7">Calibration</text><text x="48" y="278" opacity=".7">Increments</text><text x="48" y="310" opacity=".7">Attendance</text><text x="48" y="342" opacity=".7">Payroll</text></g>
+<text x="200" y="108" font-size="20" font-weight="700" fill="#22101f">Appraisal cycle FY 2026–27</text>
+<text x="200" y="130" font-size="12.5" fill="#6b6170">Operations · 42 people · closes 31 March</text>
+<g font-size="12" fill="#6b6170">
+<rect x="200" y="150" width="174" height="86" rx="14" fill="#faf5fa" stroke="#eee3ee"/><text x="216" y="174">Goals on track</text><text x="216" y="212" font-size="28" font-weight="800" fill="#923685">82%</text>
+<rect x="388" y="150" width="174" height="86" rx="14" fill="#faf5fa" stroke="#eee3ee"/><text x="404" y="174">Reviews done</text><text x="404" y="212" font-size="28" font-weight="800" fill="#594e90">34/42</text>
+<rect x="576" y="150" width="174" height="86" rx="14" fill="#faf5fa" stroke="#eee3ee"/><text x="592" y="174">Evidence records</text><text x="592" y="212" font-size="28" font-weight="800" fill="#0073a0">318</text></g>
+<rect x="200" y="252" width="362" height="246" rx="14" fill="#fff" stroke="#eee3ee"/>
+<text x="216" y="278" font-size="13" font-weight="700" fill="#22101f">Rating spread</text>
+<g fill="url(#g)"><rect x="236" y="418" width="40" height="40" rx="6"/><rect x="298" y="378" width="40" height="80" rx="6"/><rect x="360" y="306" width="40" height="152" rx="6"/><rect x="422" y="350" width="40" height="108" rx="6"/><rect x="484" y="400" width="40" height="58" rx="6"/></g>
+<line x1="222" y1="460" x2="540" y2="460" stroke="#eee3ee" stroke-width="2"/>
+<g font-size="11" fill="#8a7f8c" text-anchor="middle"><text x="256" y="480">1</text><text x="318" y="480">2</text><text x="380" y="480">3</text><text x="442" y="480">4</text><text x="504" y="480">5</text></g>
+<rect x="576" y="252" width="174" height="246" rx="14" fill="#fff" stroke="#eee3ee"/>
+<text x="592" y="278" font-size="13" font-weight="700" fill="#22101f">Waiting on you</text>
+<g font-size="11.5" fill="#22101f">
+<circle cx="606" cy="312" r="12" fill="#923685"/><text x="626" y="316">Approve 3 ratings</text>
+<circle cx="606" cy="356" r="12" fill="#594e90"/><text x="626" y="360">2 evidence checks</text>
+<circle cx="606" cy="400" r="12" fill="#0073a0"/><text x="626" y="404">Increment budget</text>
+<circle cx="606" cy="444" r="12" fill="#d6a0cc"/><text x="626" y="448">Letters to send</text></g>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="560" height="400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" font-family="Inter,Segoe UI,Arial,sans-serif">
+<defs><filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#4d1d47" flood-opacity=".16"/></filter></defs>
+<rect x="30" y="40" width="420" height="300" rx="16" fill="#fff" filter="url(#s)"/>
+<rect x="30" y="40" width="420" height="38" rx="16" fill="#1d6f42"/><rect x="30" y="62" width="420" height="16" fill="#1d6f42"/>
+<text x="50" y="65" font-size="13" font-weight="600" fill="#fff">Appraisal_FINAL_v7_REAL.xlsx</text>
+<g stroke="#e4e0e6" stroke-width="1"><path d="M30 110h420M30 142h420M30 174h420M30 206h420M30 238h420M30 270h420M30 302h420"/><path d="M80 78v262M190 78v262M280 78v262M370 78v262"/></g>
+<g font-size="12" fill="#3b3540"><text x="90" y="100" font-weight="700">Name</text><text x="200" y="100" font-weight="700">Rating</text><text x="290" y="100" font-weight="700">Hike</text><text x="380" y="100" font-weight="700">Why?</text>
+<text x="90" y="131">Ritika K.</text><text x="90" y="163">Manoj V.</text><text x="90" y="195">Pooja L.</text><text x="90" y="227">Sanjay G.</text><text x="90" y="259">Asha R.</text><text x="90" y="291">Imran K.</text></g>
+<rect x="191" y="143" width="88" height="31" fill="#fde2e0"/><rect x="281" y="207" width="88" height="31" fill="#fff1c7"/><rect x="371" y="111" width="78" height="190" fill="#f6f3f7"/>
+<g font-size="12" fill="#3b3540"><text x="200" y="131">3</text><text x="200" y="163" fill="#b3261e">#REF!</text><text x="200" y="195">5</text><text x="200" y="227">5</text><text x="200" y="259">2</text><text x="200" y="291">4 ?</text>
+<text x="290" y="131">8%</text><text x="290" y="163">??</text><text x="290" y="195">12%</text><text x="290" y="227">12%</text><text x="290" y="259">—</text><text x="290" y="291">9%</text>
+<text x="380" y="131" fill="#9a929e">—</text><text x="380" y="195" fill="#9a929e">—</text><text x="380" y="259" fill="#9a929e">—</text></g>
+<g transform="rotate(6 470 120)"><rect x="400" y="96" width="140" height="110" rx="6" fill="#ffe58f"/><text x="414" y="128" font-size="14" font-weight="700" fill="#5a4300">Who rated</text><text x="414" y="148" font-size="14" font-weight="700" fill="#5a4300">Sanjay a 5?</text><text x="414" y="176" font-size="12" fill="#5a4300">check with Arjun</text></g>
+<g><rect x="300" y="300" width="230" height="56" rx="16" fill="#dcf8c6" filter="url(#s)"/><text x="316" y="324" font-size="13" fill="#173b1f">Please update your goals 🙏</text><text x="316" y="343" font-size="11" fill="#4d7a55">HR team · 11:48 PM ✓✓</text></g>
+<g><circle cx="60" cy="350" r="30" fill="#fff" stroke="#923685" stroke-width="4"/><path d="M60 334v16l10 8" stroke="#923685" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+</svg>

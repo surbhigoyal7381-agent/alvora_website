@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alvora home page prototype v5: niyuk-style changes (18 Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Prototype v5. Every change from "Alvora-vs-niyuk-website-gaps.pdf" (18 Dec 2026) in one clickable page.
+   Live-site text is kept word for word. New wording is marked DRAFT. Missing facts (photos, reviews,
+   results, badges) are shown as clearly marked empty slots: nothing is made up. */
+:root{color-scheme:light;--ink:#1b1f2b;--mute:#5d5866;--line:#e3e8f2;--soft:#f5f7fb;--p:#923685;--p7:#7a2c6f;--p9:#4d1d47;--t:#0073a0;--t7:#005a7d;
+--grad:linear-gradient(90deg,#923685 0%,#7a3d89 30%,#594e90 50%,#0b6a9c 75%,#0073a0 100%);--r:28px;--sh:0 24px 50px -34px #1e2a4a59}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"League Spartan",sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.8vw,48px)}h3{font-size:21px}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.band{padding:clamp(64px,8vw,110px) 0;position:relative}
+.soft{background:var(--soft)}
+.center{text-align:center}.center .lede{margin-inline:auto}
+.lede{font-size:18px;color:var(--mute);max-width:62ch;margin:14px 0 0}
+.pill{display:inline-block;padding:6px 16px;border-radius:999px;background:#eef1f7;color:#3b4254;font-size:14px;font-weight:500;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:linear-gradient(135deg,#a8449a,#7a2c6f);color:#fff;box-shadow:0 12px 26px -12px #923685cc}
+.b1::after{content:"→";display:grid;place-items:center;width:28px;height:28px;margin-right:-12px;border-radius:50%;background:#fff;color:var(--p)}
+.b2{background:linear-gradient(135deg,#0b86b8,#005a7d);color:#fff;box-shadow:0 12px 26px -12px #0073a0cc}
+.b3{background:#fff;color:var(--p);border:1.5px solid #e2cfe0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.center .ctas{justify-content:center}
+/* change notes */
+.note{position:absolute;z-index:30;top:14px;left:14px;max-width:340px;font:600 12px/1.4 Inter,sans-serif;padding:7px 11px;border-radius:10px;box-shadow:0 8px 20px -10px #0006}
+.note b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;letter-spacing:.04em}
+.n-new{background:#fff;border:2px solid var(--p);color:var(--ink)}.n-new b{background:var(--p);color:#fff}
+.n-re{background:#fff;border:2px dashed var(--t);color:var(--ink)}.n-re b{background:var(--t);color:#fff}
+.n-keep{background:#fff;border:1px solid #cfd5e2;color:var(--mute)}.n-keep b{background:#d9dde6;color:#333}
+body.hide-notes .note,body.hide-notes .draft-tag{display:none}
+.draft-tag{display:inline-block;font:700 10.5px/1 Inter,sans-serif;color:#8a5a00;background:#fff3cd;border:1px solid #f0d68a;border-radius:6px;padding:3px 6px;vertical-align:middle;margin-left:6px;letter-spacing:.03em}
+.toolbar{position:fixed;z-index:100;left:16px;bottom:16px;display:flex;gap:8px;align-items:center;background:#1b1f2b;color:#fff;border-radius:14px;padding:8px 12px;font-size:13px;box-shadow:0 10px 30px -10px #000a}
+.toolbar button{background:#fff;color:#1b1f2b;border:0;border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer}
+/* slot = something we must supply (photo, quote, number) */
+.slot{display:grid;place-items:center;text-align:center;border:2px dashed #b7c0d3;border-radius:20px;color:#55607a;font-size:13.5px;font-weight:600;padding:18px;background:repeating-linear-gradient(135deg,#f3f5fa 0 12px,#eceff6 12px 24px)}
+/* top bar */
+.announce{margin:0;padding:10px 4vw;text-align:center;font-size:14.5px;color:#fff;background:#141b2d}
+.announce b{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;border:1px solid #ffffff55;font-size:12.5px}
+.announce a{color:#fff;font-weight:600}
+/* nav */
+.nav{position:sticky;top:10px;z-index:50;margin:10px 2vw 0;border:1px solid #ffffffd9;border-radius:22px;background:#ffffffd0;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 14px 36px -18px #1e2a4a55}
+.nav .wrap{display:flex;align-items:center;gap:26px;min-height:66px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 24px/1 "League Spartan",sans-serif;color:var(--p);letter-spacing:.02em}.logo img{height:34px}
+.menu{display:flex;gap:4px;flex:1;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:block;padding:10px 12px;font:500 15px Inter,sans-serif;color:#3b4254;text-decoration:none;background:none;border:0;cursor:pointer;border-radius:10px}
+.menu>li>button::after{content:" ▾";font-size:11px}
+.menu>li:hover>button,.menu>li:focus-within>button{background:#f1f3f8}
+.drop{position:absolute;top:100%;left:0;display:none;min-width:520px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -30px #1e2a4a80;grid-template-columns:1fr 1fr;gap:4px 18px}
+.drop.one{min-width:280px;grid-template-columns:1fr}
+.menu>li:hover .drop,.menu>li:focus-within .drop{display:grid}
+.drop h4{grid-column:1/-1;margin:6px 0 4px;font:600 11.5px Inter;letter-spacing:.08em;text-transform:uppercase;color:#8a90a2}
+.drop a{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;font-size:14.5px}.drop a:hover{background:#f6eef5;color:var(--p)}
+.drop a small{display:block;color:var(--mute);font-size:12.5px}
+.navcta{display:flex;gap:8px;align-items:center}.navcta .btn{padding:10px 18px;font-size:15px}.navcta .b1::after{content:none}
+.login{padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px;color:#3b4254}
+/* hero */
+.hero{margin-top:-86px;padding:calc(86px + 70px) 0 0;text-align:center;background:url(../../../../public/images/hero-scene.svg) center bottom/cover no-repeat,#9fd0f0;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(transparent,#fff);z-index:1}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(38px,5.6vw,68px);max-width:20ch;margin:0 auto;text-shadow:0 2px 24px #ffffff80}
+.hero h1 em{font-style:normal;color:var(--p)}
+.hero .lede{color:#2c3344;margin-inline:auto}
+.hero .pill{background:#ffffffd9;border:1px solid #fff}
+.price{display:inline-block;margin-top:20px;background:#ffffffe6;border-radius:999px;padding:9px 20px;box-shadow:var(--sh)}.price a{color:var(--t);font-weight:600}
+.chips{list-style:none;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0;margin:18px 0 0}
+.chips li{display:flex;align-items:center;gap:8px;background:#ffffffcc;border-radius:999px;padding:6px 14px 6px 6px;font-size:15px}
+.chips i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-style:normal;font-size:13px}
+.stage{position:relative;width:min(100%,1040px);margin:56px auto 0;perspective:1600px}
+.stage-in{position:relative;transform:rotateX(14deg);transform-origin:bottom;transition:transform .8s;filter:drop-shadow(0 50px 60px #1e2a4a55)}
+.stage:hover .stage-in{transform:none}
+.play{position:absolute;left:50%;top:46%;translate:-50% -50%;width:86px;height:86px;border-radius:50%;border:0;background:#fffffff2;box-shadow:0 0 0 12px #ffffff55,0 20px 40px -10px #0006;cursor:pointer;display:grid;place-items:center}
+.play::before{content:"";border-left:24px solid var(--p);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.people{position:absolute;bottom:0;width:16%;height:62%;z-index:3;font-size:12px}
+.people.l{left:-9%}.people.r{right:-9%}
+.sample{font-size:13px;color:var(--mute);margin:14px 0 0;position:relative;z-index:2}
+/* modal */
+.modal{position:fixed;inset:0;z-index:200;background:#0b0f1acc;display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal .slot{width:min(860px,92vw);aspect-ratio:16/9;background:#1b1f2b;color:#cfd5e2;border-color:#4a5267;font-size:16px}
+.modal button{position:absolute;top:20px;right:24px;font-size:28px;background:none;border:0;color:#fff;cursor:pointer}
+/* clients */
+.clients{padding:44px 0;overflow:hidden;position:relative}
+.clients .pill{display:table;margin:0 auto 26px}
+.track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+.track:hover{animation-play-state:paused}
+.track img{height:48px;width:auto;margin:0 34px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);transition:transform .4s,border-color .3s}
+.card:hover{border-color:#c9d3e6;transform:translateY(-4px)}
+/* pains */
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.plist{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.pain{padding:24px}.pain .num{font:800 30px "League Spartan";color:var(--p)}.pain .q{display:block;color:var(--mute);font-size:14px;margin:8px 0 6px}.pain h3{font-size:19px}.pain p{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+/* loop */
+.route{display:flex;justify-content:space-between;margin:40px 0 20px;position:relative}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:3px;background:var(--grad);opacity:.5}
+.route button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font:600 14.5px Inter;color:var(--ink)}
+.route button span{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #e2cfe0;display:grid;place-items:center;font-size:18px}
+.route button[aria-selected=true] span{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 0 0 6px #f3e6f1}
+.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;padding:34px}
+.panel ul{color:var(--mute);padding-left:20px}
+.rec{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px}
+.rec div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+/* slider */
+.slider-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;box-shadow:var(--sh)}
+.arrows button:hover{background:var(--p);color:#fff}
+.slider{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:30px 4px 30px;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slider>*{flex:0 0 min(340px,82vw);scroll-snap-align:start}
+.tabs{display:inline-flex;background:#eef1f7;border-radius:999px;padding:4px;margin-top:26px}
+.tabs button{border:0;background:none;padding:9px 18px;border-radius:999px;font:600 14.5px Inter;cursor:pointer;color:#3b4254}
+.tabs button[aria-selected=true]{background:#fff;color:var(--p);box-shadow:0 4px 12px -6px #0003}
+.mod{overflow:hidden;display:flex;flex-direction:column;position:relative}
+.mod img{aspect-ratio:2/1;object-fit:cover;width:100%;background:var(--soft)}
+.mod .body{padding:20px 22px 74px}.mod p{color:var(--mute);font-size:14.5px;margin:8px 0 10px}
+.st2{font-size:12.5px;font-weight:600;color:var(--t);background:#e6f2f8;padding:3px 10px;border-radius:999px}
+.mod.addon .st2{color:var(--p);background:#f6eef5}
+.go{position:absolute;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a8449a,#7a2c6f);color:#fff;text-decoration:none;font-size:20px;box-shadow:0 10px 20px -8px #923685aa,0 0 0 6px #fff}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;padding:20px;border-radius:var(--r)}
+.steps .s{padding:16px 18px;text-align:center;position:relative}
+.steps .s+.s::before{content:"";position:absolute;left:0;top:30%;height:40%;border-left:1px solid var(--line)}
+.steps .ic{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;background:var(--grad)}
+.steps .k{display:inline-block;font:700 13px Inter;color:var(--p);background:#f6eef5;border-radius:8px;padding:3px 9px;margin-bottom:8px}
+.steps p{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+/* industries */
+.ind{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:20px;font:700 19px "League Spartan";text-decoration:none}
+.ind .slot{position:absolute;inset:0;border-radius:24px}
+.ind span{position:relative;z-index:1;background:#1b1f2bcc;padding:6px 12px;border-radius:10px}
+/* sizes */
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.size{padding:30px}.size b{display:block;font:800 34px "League Spartan";background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.size p{color:var(--mute);margin:8px 0 18px}.size a{color:var(--p);font-weight:600;text-decoration:none}
+/* calibration */
+.cal{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ticks{list-style:none;padding:0;margin:22px 0 0}.ticks li{display:flex;gap:10px;margin:10px 0}.ticks li::before{content:"✓";color:var(--t);font-weight:800}
+.board{padding:24px}.board .row{display:grid;grid-template-columns:1.3fr 1fr .6fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}.board .row b{font-weight:600}
+.flag{color:#b3261e;font-weight:600}
+/* personas */
+.per{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.pc{overflow:hidden}.pc img{aspect-ratio:400/260;width:100%;object-fit:cover}.pc .body{padding:22px}.pc .k{font-size:13px;font-weight:600;color:var(--t)}
+.pc ul{padding-left:18px;color:var(--mute);font-size:14.5px}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.why .card{padding:20px;display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15px}
+.why i{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#f6eef5;color:var(--p);font-style:normal;font-size:18px}
+/* results */
+.results{background:linear-gradient(135deg,#2f0f2b,#3a1d5c 50%,#003d57);color:#fff}
+.results h2{color:#fff}.results .lede{color:#e6d8ec}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.nums .slot{background:#ffffff10;border-color:#ffffff55;color:#e6d8ec;min-height:150px;font-size:14px}
+.nums .slot b{display:block;font:800 48px "League Spartan";color:#fff}
+/* trust */
+.trust{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:44px}
+.tl details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:10px}
+.tl summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px}.tl summary::before{content:"✓";color:var(--t);font-weight:800}
+.tl p{color:var(--mute);margin:8px 0 0 22px;font-size:14.5px}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.badges .slot{min-height:96px;font-size:12.5px}
+/* reviews */
+.rev{padding:28px;display:flex;flex-direction:column;gap:16px}
+.rev .slot{min-height:120px}
+.who{display:flex;gap:12px;align-items:center}.who .slot{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;font-size:10px}
+/* pricing */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;margin-top:44px;max-width:900px;margin-inline:auto}
+.calc .l{padding:32px}.calc .r{padding:32px;background:linear-gradient(135deg,#4d1d47,#2f0f2b);color:#fff}
+.calc input[type=range]{width:100%;accent-color:var(--p);margin:18px 0}
+.calc .big{font:800 48px "League Spartan"}
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--p);font-size:20px}.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--mute);margin:10px 0 0}
+.wa{background:#fff;color:#128c4b;border:1.5px solid #bfe3cd}
+/* demo */
+.demo{background:linear-gradient(135deg,#4d1d47,#2f0f2b);color:#fff}.demo h2{color:#fff}.demo .lede{color:#e9c9e3}
+.demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.form{background:#fff;color:var(--ink);border-radius:var(--r);padding:28px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form input,.form select{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.demo ul{list-style:none;padding:0}.demo li{margin:10px 0}.demo li::before{content:"✓  ";color:#7fd3f5;font-weight:800}
+/* footer */
+footer{background:#2f0f2b;color:#e6d8ec;padding:70px 0 30px;font-size:14.5px}
+.fcols{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:26px}
+footer h4{color:#fff;font:700 15px "League Spartan";margin:0 0 12px}
+footer a{display:block;color:#e6d8ec;text-decoration:none;margin:7px 0}
+footer a:hover{color:#fff}
+.stores{display:flex;gap:8px;margin-top:14px}.stores .slot{min-height:40px;padding:6px 10px;font-size:11px;background:#ffffff10;color:#e6d8ec;border-color:#ffffff55;border-radius:10px}
+.news{display:flex;gap:8px;margin-top:10px}.news input{flex:1;padding:10px 12px;border-radius:10px;border:0;font:inherit}.news button{border:0;border-radius:10px;padding:10px 14px;background:#fff;color:var(--p);font-weight:700}
+.legal{border-top:1px solid #ffffff22;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+/* sticky phone bar + whatsapp */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-size:26px;text-decoration:none;box-shadow:0 12px 26px -8px #128c4baa}
+.mbar{display:none}
+/* reveal */
+.rv{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s}.rv.in{opacity:1;translate:none}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;translate:none}.track{animation:none}}
+/* phone */
+@media(max-width:980px){.menu,.navcta .login{display:none}.pains,.cal,.trust,.faq,.demo .wrap,.calc,.panel{grid-template-columns:1fr}.plist,.why{grid-template-columns:1fr 1fr}.steps,.sizes,.per,.nums,.badges{grid-template-columns:1fr 1fr}.fcols{grid-template-columns:1fr 1fr}.people{display:none}}
+@media(max-width:600px){.plist,.why,.steps,.sizes,.per,.nums{grid-template-columns:1fr}.route{overflow-x:auto;gap:18px}.navcta .b2{display:none}.slider-head{flex-direction:column;align-items:flex-start}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:10px;box-shadow:0 -10px 30px -16px #0004}.mbar .btn{flex:1;justify-content:center;padding:12px}.mbar .b1::after{content:none}
+  .wa-float{bottom:84px}.toolbar{bottom:84px}.note{position:relative;top:auto;left:auto;margin:0 4vw 14px;display:block}}
+</style>
+</head>
+<body>
+
+<div class="toolbar" role="region" aria-label="Prototype controls">Prototype v5 <button type="button" id="tog">Hide change notes</button></div>
+
+<!-- 1 -->
+<p class="announce" style="position:relative"><b>New:</b> free HR certification from AllAboutHR, launching soon. <a href="#">Register for free →</a> <span class="draft-tag">DATE ONCE SET</span></p>
+
+<!-- 2 -->
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="alvoraa-mark.png" alt="">ALVORA</a>
+    <ul class="menu">
+      <li><button type="button" aria-haspopup="true">Product</button>
+        <div class="drop">
+          <h4>Included in every plan</h4>
+          <a href="#">Employee records<small>One record per person</small></a><a href="#">Attendance and shifts<small>Geo-fenced mobile check-in</small></a>
+          <a href="#">Leave<small>Policies per location</small></a><a href="#">Expenses<small>Claims with receipts</small></a>
+          <a href="#">Employee portal<small>English and Hindi</small></a>
+          <h4>Add-ons</h4>
+          <a href="#">Performance and goals<small>Evidence, appraisal, calibration</small></a><a href="#">Compensation<small>Merit cycles and letters</small></a>
+          <a href="#">Payroll and statutory<small>PF, ESI, PT and TDS</small></a><a href="#">Recruitment<small>Openings to offer letters</small></a>
+        </div></li>
+      <li><button type="button" aria-haspopup="true">Solutions</button>
+        <div class="drop">
+          <h4>By industry <span class="draft-tag">DRAFT LIST</span></h4>
+          <a href="#">Manufacturing</a><a href="#">Education</a><a href="#">Engineering</a><a href="#">Retail</a>
+          <h4>By role</h4>
+          <a href="#">For the HR head</a><a href="#">For the founder or MD</a><a href="#">For the CFO</a>
+          <h4>By company size</h4>
+          <a href="#">50 to 200 people</a><a href="#">200 to 500 people</a><a href="#">500 to 1,000 people</a>
+        </div></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#">Security</a></li>
+      <li><button type="button" aria-haspopup="true">Resources</button>
+        <div class="drop one">
+          <a href="#">Blog</a><a href="#">Free certification</a><a href="#">Free HR tools<small>Calculators, templates, holiday list</small></a><a href="#">Customer stories</a><a href="#">About</a>
+        </div></li>
+      <li><a href="#demo">Contact</a></li>
+    </ul>
+    <div class="navcta"><a class="login" href="#">Log in</a><a class="btn b2" href="#" title="Only if we offer a free trial">Start free trial</a><a class="btn b1" href="#demo">Book a demo</a></div>
+  </div>
+</header>
+
+<!-- 3 -->
+<section class="hero band" aria-labelledby="h1">
+  <span class="note n-re" style="top:110px"><b>RESTYLE</b>Menu: dropdowns (hover Product, Solutions, Resources); teal "Start free trial" only if we offer one. Hero: same heading and text. Added: pill label, second button, round icons, product video. The sky drawing becomes a real photo scene with people.</span>
+  <div class="wrap">
+    <span class="pill">Performance to payroll, in one loop <span class="draft-tag">DRAFT</span></span>
+    <h1 id="h1">Performance reviews your people can trust. <em>Every rating backed by evidence.</em></h1>
+    <p class="lede">Goals, evidence, appraisals and increments in one loop, for Indian companies of 50 to 1,000 people.</p>
+    <div class="ctas" style="justify-content:center"><a class="btn b1" href="#demo">Book a 30-minute demo</a><a class="btn b3" href="#pricing">See pricing</a></div>
+    <p class="price">Plans from <b>₹1,999/month</b> for up to 25 employees. <a href="#pricing">See pricing</a></p>
+    <ul class="chips"><li><i>अ</i>English and Hindi screens</li><li><i>⌖</i>Geo-fenced attendance</li><li><i>✓</i>Built with DPDP in mind</li></ul>
+    <div class="stage">
+      <div class="slot people l">Real photo:<br>person cut-out</div>
+      <div class="stage-in"><img src="../../../../public/images/hero-dashboard.svg" alt="Alvora dashboard showing a goal with its evidence"></div>
+      <button class="play" type="button" aria-label="Play the 90-second product tour" id="play"></button>
+      <div class="slot people r">Real photo:<br>person cut-out</div>
+    </div>
+    <p class="sample">Sample people and figures, for illustration.</p>
+  </div>
+</section>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product tour"><button type="button" aria-label="Close" id="close">×</button><div class="slot">90-second screen tour of the real Alvora product goes here.<br>Loads only when someone clicks play, so the page stays fast.</div></div>
+
+<!-- 4 -->
+<section class="clients" aria-labelledby="clients-h">
+  <span class="note n-keep"><b>KEEP</b>Waiting on your decision: all AllAboutHR clients, or only Alvora users.</span>
+  <p id="clients-h" class="pill">Trusted by 50+ organisations that work with <b style="color:var(--p)">AllAboutHR</b>, the team behind Alvora</p>
+  <div class="track" id="track"></div>
+</section>
+
+<!-- 5 -->
+<section class="band" aria-labelledby="pain-h">
+  <span class="note n-re"><b>RESTYLE</b>Numbers 01 to 04 on the cards. The spreadsheet drawing becomes a real photo of an HR person.</span>
+  <div class="wrap">
+    <div class="pains rv">
+      <div>
+        <span class="pill">HR challenges <span class="draft-tag">DRAFT</span></span>
+        <h2 id="pain-h">Appraisal season shouldn't run on memory and spreadsheets</h2>
+        <p class="lede">Reviews in Excel, email and WhatsApp? These will sound familiar.</p>
+        <div class="ctas"><a class="btn b1" href="#demo">Fix my appraisal process</a></div>
+      </div>
+      <div class="slot" style="aspect-ratio:4/3">Real photo: an HR person at a desk with files<br>(licensed stock or our own shoot)</div>
+    </div>
+    <div class="plist">
+      <div class="pain card rv"><span class="num">01</span><span class="q">"Why did I get a 3?"</span><h3>Ratings nobody can explain</h3><p>Managers rate from what they remember of the last month. Employees see a number with no reason behind it.</p></div>
+      <div class="pain card rv"><span class="num">02</span><span class="q">"Please update your goals"</span><h3>HR chases, managers delay</h3><p>Goals are typed in once in April and updated in a rush in March. HR spends weeks sending reminders.</p></div>
+      <div class="pain card rv"><span class="num">03</span><span class="q">"Send me the final sheet"</span><h3>Increments decided in Excel</h3><p>Ratings leave the system, get edited in a spreadsheet, and come back as letters nobody can trace.</p></div>
+      <div class="pain card rv"><span class="num">04</span><span class="q">"Is this fair across teams?"</span><h3>Calibration without data</h3><p>Leaders argue about people without seeing the work. Strict and lenient managers are never evened out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="band soft center" id="loop" aria-labelledby="loop-h">
+  <span class="note n-keep"><b>KEEP</b>Our clickable loop: stronger than niyuk's static list. Pill label added.</span>
+  <div class="wrap">
+    <span class="pill">The closed loop <span class="draft-tag">DRAFT</span></span>
+    <h2 id="loop-h" style="max-width:22ch;margin-inline:auto">One closed loop, from the first goal to the payslip</h2>
+    <p class="lede">Every step keeps its record, all the way to payroll. Pick a step.</p>
+    <div class="route" role="tablist" id="route"></div>
+    <div class="panel card" style="text-align:left" id="panel"></div>
+    <div class="ctas"><a class="btn b1" href="#demo">See the full loop in a demo</a></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="band" id="product" aria-labelledby="prod-h">
+  <span class="note n-re"><b>RESTYLE</b>Slider with arrow buttons. Real product screen in each card. Round button links to each module's own page.</span>
+  <div class="wrap">
+    <div class="slider-head">
+      <div><span class="pill">Capabilities <span class="draft-tag">DRAFT</span></span>
+        <h2 id="prod-h" style="max-width:20ch">Everything an HR team of one needs, in one place</h2>
+        <p class="lede">Everyday HR is in every plan. Switch on performance, pay and hiring when needed.</p>
+        <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-f="all">All</button><button role="tab" aria-selected="false" data-f="Included">Included in every plan</button><button role="tab" aria-selected="false" data-f="Add-on">Add-ons</button></div>
+      </div>
+      <div class="arrows"><button type="button" aria-label="Previous" data-dir="-1">←</button><button type="button" aria-label="Next" data-dir="1">→</button></div>
+    </div>
+    <div class="slider" id="mods"></div>
+    <div class="ctas" style="justify-content:center;margin-top:6px"><a class="btn b1" href="#">Explore all features</a></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="band soft center" aria-labelledby="steps-h">
+  <span class="note n-new"><b>NEW</b>Getting started in 4 steps (like niyuk's "How it works"). All wording is draft.</span>
+  <div class="wrap">
+    <span class="pill">How it works</span>
+    <h2 id="steps-h">Getting started with Alvora <span class="draft-tag">DRAFT</span></h2>
+    <p class="lede">From your spreadsheet to your first appraisal cycle, set up with you.</p>
+    <div class="steps card">
+      <div class="s"><div class="ic">⚙</div><span class="k">01</span><h3>Set up your company</h3><p>Locations, departments, leave policies and your review calendar.</p></div>
+      <div class="s"><div class="ic">👥</div><span class="k">02</span><h3>Add your people</h3><p>We import your employee master and balances from Excel.</p></div>
+      <div class="s"><div class="ic">★</div><span class="k">03</span><h3>Run your first cycle</h3><p>Goals, evidence and appraisals, with reminders sent for you.</p></div>
+      <div class="s"><div class="ic">₹</div><span class="k">04</span><h3>Pay with confidence</h3><p>Approved increments flow to letters and payroll.</p></div>
+    </div>
+    <div class="ctas"><a class="btn b1" href="#demo">Book a demo</a></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="band center" aria-labelledby="ind-h">
+  <span class="note n-new"><b>NEW</b>Made for your industry: photo tiles, each links to an industry page. Needs real photos and your list.</span>
+  <div class="wrap">
+    <span class="pill">Industries</span>
+    <h2 id="ind-h">Made for the way your industry works <span class="draft-tag">DRAFT</span></h2>
+    <div class="slider" style="text-align:left">
+      <a class="ind" href="#"><div class="slot">Real photo:<br>factory floor</div><span>Manufacturing</span></a>
+      <a class="ind" href="#"><div class="slot">Real photo:<br>college staff</div><span>Education</span></a>
+      <a class="ind" href="#"><div class="slot">Real photo:<br>engineers on site</div><span>Engineering</span></a>
+      <a class="ind" href="#"><div class="slot">Real photo:<br>shop staff</div><span>Retail</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="band soft center" aria-labelledby="size-h">
+  <span class="note n-new"><b>NEW</b>Works for teams of your size: 3 cards, each links to a page. Wording is draft.</span>
+  <div class="wrap">
+    <span class="pill">By company size</span>
+    <h2 id="size-h">Works for your size of team <span class="draft-tag">DRAFT</span></h2>
+    <div class="sizes">
+      <div class="size card"><b>50–200</b><h3>One HR person</h3><p>Leave, attendance and a first proper appraisal cycle, without the chasing.</p><a href="#">Explore →</a></div>
+      <div class="size card"><b>200–500</b><h3>Growing HR team</h3><p>Several plants or branches, managers rating at scale, calibration that holds up.</p><a href="#">Explore →</a></div>
+      <div class="size card"><b>500–1,000</b><h3>Leadership asks for proof</h3><p>Budgets, policy by rating band and a full record from goal to salary.</p><a href="#">Explore →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="band" aria-labelledby="cal-h">
+  <span class="note n-keep"><b>KEEP</b>Calibration: nothing like it on niyuk.</span>
+  <div class="wrap cal">
+    <div class="rv">
+      <span class="pill">Calibration <span class="draft-tag">DRAFT</span></span>
+      <h2 id="cal-h">Calibrate with the work on the table, not opinions</h2>
+      <p class="lede">See every rating beside its evidence, and fix outliers before letters go out.</p>
+      <ul class="ticks"><li><span><b>No forced bell curve.</b> You decide.</span></li><li><span><b>A person decides every rating.</b> Every change keeps its reason.</span></li><li><span><b>Flags for thin evidence.</b> Checked before approval.</span></li></ul>
+      <div class="ctas"><a class="btn b1" href="#demo">Book a calibration demo</a></div>
+    </div>
+    <div class="board card rv">
+      <b style="font-family:'League Spartan';font-size:19px">Operations, FY 2026-27</b>
+      <div class="row" style="color:var(--mute);font-size:13px"><span>Person</span><span>Rating</span><span>Evidence</span></div>
+      <div class="row"><b>Ritika K.</b><span>4.2</span><span>3</span></div>
+      <div class="row"><b>Manoj V.</b><span>3.8</span><span>4</span></div>
+      <div class="row"><b>Sanjay G.</b><span>5.0</span><span class="flag">1 ⚑</span></div>
+      <div class="row"><b>Pooja L.</b><span>4.0</span><span>5</span></div>
+      <p class="sample" style="text-align:left">Sample people and figures, for illustration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="band soft center" aria-labelledby="per-h">
+  <span class="note n-keep"><b>KEEP</b>The three people who decide. Drawings become real photos later.</span>
+  <div class="wrap">
+    <span class="pill">Who it's for <span class="draft-tag">DRAFT</span></span>
+    <h2 id="per-h">Made for the three people who decide</h2>
+    <p class="lede">The HR head, the founder and the CFO each get what they need.</p>
+    <div class="per" style="text-align:left">
+      <div class="pc card rv"><img src="../../../../public/images/person-hr-head.svg" alt="Illustration of an HR head"><div class="body"><span class="k">For the HR head</span><h3>Cycles that run without chasing</h3><ul><li>Automatic reminders to managers</li><li>One view of who is late and why</li><li>Letters generated from approved decisions</li></ul></div></div>
+      <div class="pc card rv"><img src="../../../../public/images/person-founder.svg" alt="Illustration of a founder"><div class="body"><span class="k">For the founder or MD</span><h3>Know who is really performing</h3><ul><li>Check approvals from your phone</li><li>See performance across plants and branches</li><li>Reward your best people, with reasons</li></ul></div></div>
+      <div class="pc card rv"><img src="../../../../public/images/person-cfo.svg" alt="Illustration of a CFO"><div class="body"><span class="k">For the CFO</span><h3>Pay that follows performance</h3><ul><li>Increment budgets set before the cycle</li><li>Policy rules for every rating band</li><li>Approved changes posted to payroll</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="band center" aria-labelledby="why-h">
+  <span class="note n-new"><b>NEW</b>Why HR teams pick Alvora: 8 tiles. Points are taken from what the site already says. Please confirm each one is true today.</span>
+  <div class="wrap">
+    <span class="pill">Why Alvora</span>
+    <h2 id="why-h">Why HR teams pick Alvora <span class="draft-tag">DRAFT</span></h2>
+    <div class="why" style="text-align:left">
+      <div class="card"><i>अ</i>Employee screens in English and Hindi</div>
+      <div class="card"><i>⌖</i>Geo-fenced attendance per plant or branch</div>
+      <div class="card"><i>📱</i>Works on low-cost Android phones</div>
+      <div class="card"><i>⇪</i>We import your Excel as part of onboarding</div>
+      <div class="card"><i>₹</i>PF, ESI, PT and TDS in the payroll add-on</div>
+      <div class="card"><i>🇮🇳</i>Data stored in India, encrypted backups</div>
+      <div class="card"><i>✍</i>A person sets every rating, never AI</div>
+      <div class="card"><i>💬</i>Talk to us on WhatsApp</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="band results center" aria-labelledby="res-h">
+  <span class="note n-new"><b>NEW</b>Results band. Shown only once we have real client results, each with its source. Empty until then.</span>
+  <div class="wrap">
+    <h2 id="res-h">What changes when you switch to Alvora <span class="draft-tag">DRAFT</span></h2>
+    <p class="lede">Real numbers from real Alvora clients, with how each was measured.</p>
+    <div class="nums">
+      <div class="slot"><b>—%</b>Real client result 1<br>+ source</div>
+      <div class="slot"><b>—%</b>Real client result 2<br>+ source</div>
+      <div class="slot"><b>—</b>Real client result 3<br>+ source</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="band soft" aria-labelledby="trust-h">
+  <span class="note n-re"><b>RESTYLE</b>Same 6 points. Added: badge row, only for certificates we can prove.</span>
+  <div class="wrap">
+    <div class="center"><span class="pill">Security</span>
+    <h2 id="trust-h" style="max-width:20ch;margin-inline:auto">Your employee data, handled carefully</h2>
+    <p class="lede">Where your data lives, who sees it, and what we refuse to build.</p></div>
+    <div class="trust">
+      <img src="../../../../public/images/hosted-in-india.svg" alt="Illustration: data hosted in India">
+      <div class="tl">
+        <details open><summary>Hosted in India</summary><p>Your data is stored in data centres in India, with daily encrypted backups.</p></details>
+        <details><summary>Each role sees only its own data</summary><p>Employees, managers and HR each see only what their role allows, checked on the server.</p></details>
+        <details><summary>Every change is on record</summary><p>Every rating change, approval and letter records who did it and when.</p></details>
+        <details><summary>Built with DPDP in mind</summary><p>Clear notices, purpose-limited data, and a named grievance contact.</p></details>
+        <details><summary>A person sets every rating, never AI</summary><p>A named, accountable person chooses every rating. Software can show the evidence, never decide.</p></details>
+        <details><summary>No tracking, no selling your data</summary><p>No keystroke, screen or emotion tracking. Your employee data runs your HR and nothing else.</p></details>
+      </div>
+    </div>
+    <div class="badges"><div class="slot">Badge only if certified<br>(e.g. ISO 27001)</div><div class="slot">Badge only if certified</div><div class="slot">Badge only after legal review</div><div class="slot">Badge only if certified</div></div>
+    <div class="ctas" style="justify-content:center"><a class="btn b1" href="#">Read how we protect your data</a></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="band" aria-labelledby="rev-h">
+  <span class="note n-new"><b>NEW</b>What our customers say: 3 to 6 real quotes, with written permission. Empty slots until then.</span>
+  <div class="wrap">
+    <div class="slider-head">
+      <div><span class="pill">Customer stories</span><h2 id="rev-h">What our customers say <span class="draft-tag">DRAFT</span></h2></div>
+      <div class="arrows"><button type="button" aria-label="Previous" data-dir="-1" data-for="revs">←</button><button type="button" aria-label="Next" data-dir="1" data-for="revs">→</button></div>
+    </div>
+    <div class="slider" id="revs">
+      <div class="rev card"><div class="slot">Real customer quote 1<br>(with permission)</div><div class="who"><div class="slot">Photo</div><div><b>Name</b><br><small>Role, Company</small></div></div></div>
+      <div class="rev card"><div class="slot">Real customer quote 2<br>(with permission)</div><div class="who"><div class="slot">Photo</div><div><b>Name</b><br><small>Role, Company</small></div></div></div>
+      <div class="rev card"><div class="slot">Real customer quote 3<br>(with permission)</div><div class="who"><div class="slot">Photo</div><div><b>Name</b><br><small>Role, Company</small></div></div></div>
+      <div class="rev card"><div class="slot">Video quote<br>(optional)</div><div class="who"><div class="slot">Photo</div><div><b>Name</b><br><small>Role, Company</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="band soft center" id="pricing" aria-labelledby="pr-h">
+  <span class="note n-keep"><b>KEEP</b>Pricing calculator: better than niyuk's single starting price.</span>
+  <div class="wrap">
+    <span class="pill">Pricing</span>
+    <h2 id="pr-h">Simple pricing, based on your headcount</h2>
+    <p class="lede">Every plan includes the full HR platform. No setup fee.</p>
+    <div class="calc card" style="text-align:left">
+      <div class="l"><b>How many employees do you have?</b><input type="range" min="1" max="1000" value="120" id="emp" aria-label="Number of employees"><div style="font:800 28px 'League Spartan'" id="empv">120 employees</div></div>
+      <div class="r"><div id="plan" style="opacity:.85">Professional plan · 101–250 employees</div><div class="big" id="amt">₹8,999</div><div style="opacity:.85">per month, before GST</div><div class="ctas"><a class="btn b3" href="#">See full pricing and add-ons</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <span class="note n-re"><b>RESTYLE</b>Same questions. Added one fair comparison question (answer to be written and checked).</span>
+  <div class="wrap faq">
+    <div><span class="pill">FAQ</span><h2 id="faq-h">Questions buyers ask us</h2><p class="lede">Something else? Ask us on WhatsApp.</p><div class="ctas"><a class="btn wa" href="#">Ask on WhatsApp</a></div></div>
+    <div>
+      <details open><summary>Is Alvora an HRMS?</summary><p>It includes what an HRMS does: employee records, leave, attendance, expenses and an employee portal. What sets it apart is what comes after: performance, calibration and pay.</p></details>
+      <details><summary>We are a 120-person manufacturing company. Is this too much for us?</summary><p>No. Alvora is built for companies of 50 to 1,000 people, often with one HR person.</p></details>
+      <details><summary>How long does it take to go live?</summary><p>Most teams run their first leave and attendance month within a few weeks. A first appraisal cycle is planned with you around your review calendar.</p></details>
+      <details><summary>Can employees use it in Hindi?</summary><p>Yes. Employee screens work in English and Hindi.</p></details>
+      <details><summary>Do you replace our payroll?</summary><p>You can use our payroll add-on, or keep your current payroll and receive approved salary changes from Alvora.</p></details>
+      <details><summary>Where is our data stored?</summary><p>In data centres in India. Backups are encrypted. We list our sub-processors on the security page.</p></details>
+      <details><summary>Can we move from spreadsheets or another tool?</summary><p>Yes. We import your employee master, leave balances and goals from Excel or from your current system as part of onboarding.</p></details>
+      <details><summary>How is Alvora different from Keka or greytHR? <span class="draft-tag">NEW</span></summary><p><i>Answer to be written. Every claim about another product must be true, checked and dated.</i></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="band demo" id="demo" aria-labelledby="demo-h">
+  <span class="note n-keep"><b>KEEP</b>Book a demo on the page, sent to WhatsApp. niyuk doesn't have this.</span>
+  <div class="wrap">
+    <div><h2 id="demo-h">See your own appraisal cycle in Alvora</h2><p class="lede">Thirty minutes, your own goals, from evidence to payroll. No slides.</p>
+      <ul><li>We reply within one working day</li><li>Demo in English or Hindi</li><li>No credit card, no commitment</li></ul></div>
+    <form class="form" onsubmit="event.preventDefault();alert('Prototype only: on the real site this opens WhatsApp with your details.')">
+      <label>Your name<input required></label><label>Mobile number<input required inputmode="tel"></label><label>Company<input required></label>
+      <label>Company size<select><option>50–200</option><option>201–500</option><option>501–1,000</option></select></label>
+      <button class="btn b1" type="submit" style="justify-content:center">Book my demo</button>
+    </form>
+  </div>
+</section>
+
+<!-- 20 -->
+<footer style="position:relative">
+  <span class="note n-re" style="top:-18px"><b>RESTYLE</b>More columns as new pages arrive. Free tools column. App badges only if the apps exist. Newsletter needs a decision.</span>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#" style="color:#fff"><img src="alvoraa-mark.png" alt="">ALVORA</a><p>The talent and performance platform for growing Indian companies. A product of AllAboutHR.</p><p>Sales and WhatsApp: <b>+91 76960 04555</b></p>
+        <h4 style="margin-top:20px">Get HR tips by email <span class="draft-tag">DECIDE</span></h4><div class="news"><input placeholder="Work email" aria-label="Work email"><button type="button">Subscribe</button></div>
+        <div class="stores"><div class="slot">App Store badge<br>if app exists</div><div class="slot">Google Play badge<br>if app exists</div></div></div>
+      <div><h4>Product</h4><a href="#">Performance</a><a href="#">Compensation</a><a href="#">Attendance</a><a href="#">Payroll</a><a href="#">Recruitment</a><a href="#">Pricing</a></div>
+      <div><h4>Solutions</h4><a href="#">Manufacturing</a><a href="#">Education</a><a href="#">Engineering</a><a href="#">Retail</a><a href="#">For the HR head</a><a href="#">For the CFO</a></div>
+      <div><h4>Free HR tools <span class="draft-tag">NEW</span></h4><a href="#">Gratuity calculator</a><a href="#">Appraisal letter template</a><a href="#">Holiday list 2027</a><a href="#">Free certification</a></div>
+      <div><h4>Resources</h4><a href="#">Blog</a><a href="#">Customer stories</a><a href="#">Security</a><a href="#">FAQ</a></div>
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Contact</a><a href="#">Careers</a><a href="#">Privacy notice</a><a href="#">Terms of use</a></div>
+    </div>
+    <div class="legal"><span>© 2026 AllAboutHR. Alvora is a product of AllAboutHR.</span><span>Book a demo · WhatsApp</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" aria-label="Chat on WhatsApp">✆</a>
+<div class="mbar"><a class="btn b1" href="#demo">Book a demo</a><a class="btn wa" href="#">WhatsApp</a></div>
+
+<script>
+// change notes toggle
+const tog=document.getElementById('tog');tog.onclick=()=>{document.body.classList.toggle('hide-notes');tog.textContent=document.body.classList.contains('hide-notes')?'Show change notes':'Hide change notes'}
+// video modal
+const modal=document.getElementById('modal');document.getElementById('play').onclick=()=>modal.classList.add('open');document.getElementById('close').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')})
+// client logos
+const L=['eastman','suncross-bikes','jcbl','nahar-group-of-companies','its','amit-engineers','tricolor-initiatives','unimarck','shoolini-university','rayat-bahra-university'];
+const tr=document.getElementById('track');tr.innerHTML=[...L,...L].map((n,i)=>`<img src="../../../../public/images/clients/${n}.webp" alt="${i<L.length?n.replace(/-/g,' '):''}" ${i>=L.length?'aria-hidden="true"':''}>`).join('')
+// loop explorer (same steps as the live site)
+const S=[['◎','Goals','Goals that cascade from the business','Company goals break down into team and personal goals, each with a weight and a clear measure.',['Cascade from company to plant to person','Weights add up to 100%, checked as you type','Mid-year changes kept with a reason'],[['Company: on-time dispatch','95%'],['Pune plant: dispatch errors','under 1%'],['Ritika: weight on this goal','30%']]],
+['▤','Evidence','Progress moves only when evidence is approved','Employees attach the proof as they go: a report, a log, a customer note. The manager approves it, and only then does the progress bar move.',['Attach files, numbers or notes','Manager approves or asks for more','No more typing a percentage from memory'],[['Records added this quarter','3'],['Approved by manager','2'],['Progress from approved evidence','82%']]],
+['☆','Appraisal','Ratings written with the record open','When the cycle opens, the manager rates with every approved record on screen. The employee sees the same record.',['Self-review and manager review side by side','Evidence shown against each goal','Comments required for top and bottom ratings'],[['Self-rating','4.0'],['Manager rating','4.2'],['Evidence records shown','3']]],
+['⚖','Calibration','Leaders even out strict and lenient managers','Department heads see the spread of ratings with the evidence count behind each one, and adjust with a recorded reason.',['Spread by manager, team and location','Thin-evidence ratings flagged','Every change keeps who, when and why'],[['People in cycle','42'],['Ratings changed','5'],['Changes with reason','5 of 5']]],
+['₹','Compensation','Increments follow policy and budget','Set the budget and the increment range for each rating band. Alvora proposes, managers adjust within policy, finance approves.',['Budget set before the cycle','Range per rating band','Out-of-policy changes need approval'],[['Increment budget','₹38.4 lakh'],['Proposed for rating 4.2','+9%'],['Within budget','Yes, ₹1.2 lakh left']]],
+['✉','Letters','Letters generated from the approved decision','Increment and promotion letters are produced from the approved numbers, in your format, with no copy-paste.',['Your letter template and signature','Sent in bulk or one by one','Employees see it in their portal'],[['Letters ready','42'],['Sent','40'],['Viewed by employee','36']]],
+['▭','Payroll','Approved changes posted to payroll','The new salary is posted to payroll from the effective month. Nobody re-types numbers between systems.',['Effective date set once','Posted to the payroll module or exported','A full record from goal to salary'],[['Effective from','1 October'],['New monthly CTC','₹74,120'],['Posted to payroll','Yes']]]];
+const route=document.getElementById('route'),panel=document.getElementById('panel');
+function pick(i){[...route.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));const s=S[i];panel.innerHTML=`<div><h3 style="font-size:26px">${s[2]}</h3><p style="color:var(--mute)">${s[3]}</p><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="rec"><b>${s[1]}: Ritika's record</b>${s[5].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<p class="sample" style="text-align:left">Sample figures.</p></div>`}
+route.innerHTML=S.map((s,i)=>`<button role="tab" type="button"><span>${s[0]}</span>${s[1]}</button>`).join('');[...route.children].forEach((b,i)=>b.onclick=()=>pick(i));pick(1)
+// modules slider (same modules as the live site)
+const M=[['employee-records','Employee records','One record per person: documents, history, reporting lines and confirmations.','Included'],['attendance','Attendance and shifts','Mobile check-in with geo-fencing for each plant or branch, shifts and corrections.','Included'],['leave','Leave','Leave policies per location, approvals on the phone, balances always correct.','Included'],['expenses','Expenses','Claims with receipts, approval chains and reimbursement status.','Included'],['employee-portal','Employee portal','Every employee sees goals, leave, payslips and letters in English or Hindi.','Included'],['performance','Performance and goals','Cascaded goals, evidence, appraisal cycles and calibration.','Add-on'],['compensation','Compensation','Merit cycles, budgets, policy by rating band and letters.','Add-on'],['payroll','Payroll and statutory','Monthly payroll with Indian statutory deductions.','Add-on'],['recruitment','Recruitment','Job openings, applicant pipeline and offer letters.','Add-on']];
+const mods=document.getElementById('mods');
+function showMods(f){mods.innerHTML=M.filter(m=>f==='all'||m[3]===f).map(m=>`<div class="mod card${m[3]==='Add-on'?' addon':''}"><img src="../../../../public/images/modules/${m[0]}.svg" alt=""><div class="body"><h3>${m[1]}</h3><p>${m[2]}</p><span class="st2">${m[3]==='Add-on'?'Add-on':'Included in every plan'}</span></div><a class="go" href="#" aria-label="${m[1]}: open its page">↗</a></div>`).join('');mods.scrollLeft=0}
+showMods('all');document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));showMods(b.dataset.f)})
+document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.for||'mods');el.scrollBy({left:+b.dataset.dir*360,behavior:'smooth'})})
+// pricing (same plans as the live site)
+const P=[[25,'Starter','1–25',1999],[50,'Growth','26–50',2999],[100,'Business','51–100',4999],[250,'Professional','101–250',8999],[500,'Enterprise','251–500',14999],[1000,'Enterprise Plus','501–1,000',24999]];
+const emp=document.getElementById('emp');emp.oninput=()=>{const n=+emp.value,p=P.find(x=>n<=x[0]);document.getElementById('empv').textContent=n+' employees';document.getElementById('plan').textContent=p[1]+' plan · '+p[2]+' employees';document.getElementById('amt').textContent='₹'+p[3].toLocaleString('en-IN')}
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el))
+</script>
+</body>
+</html>

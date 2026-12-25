@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alvoraa Website Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident product website for Indian HR heads, founders and CFOs
+   IDEA the logo's infinity loop is the product's closed loop: goal to evidence to rating to pay, and the page draws that loop
+   PICTURE hero: a live goal card with evidence attached, and the loop strip in the logo's purple-to-teal blend with a token moving along it
+   COLOUR from the brand logo: purple #923685 leads, teal #0073A0 supports, the purple-teal blend (#594E90 mid) is the one signature accent; white ground so the logo sits as designed
+   TYPE League Spartan 700/800 display (close to the logo's heavy geometric lettering) + Inter text
+   LAYOUT laptop: white nav and pale-purple hero, copy left, product card right; alternating white and tinted bands; deep purple demo band; phone: title, card, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170a16);--ink:light-dark(#22101f,#f7eef5);--mute:light-dark(#5b4a58,#c9b6c5);
+--soft:light-dark(#fbf4fa,#211020);--line:light-dark(#ecd6e8,#47283f);--card:light-dark(#ffffff,#2a1427);
+--p:#923685;--p7:#7a2c6f;--p9:#4d1d47;--p95:#2f0f2b;--p1:light-dark(#f5e6f2,#3d1c37);--p3:#d6a0cc;
+--t:light-dark(#0073a0,#2a9ccb);--t7:#005d82;--t1:light-dark(#d6eef8,#033c54);--t3:#6fc0e0;
+--ph:light-dark(#923685,#d6a0cc);--ok:light-dark(#137a4a,#4cc48a);
+--grad:linear-gradient(90deg,#923685 0%,#7a3d89 30%,#594e90 50%,#0b6a9c 75%,#0073a0 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"League Spartan",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0}a{color:inherit}img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px/1 Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t3);outline-offset:2px}
+.b1{background:var(--p);color:#fff}.b1:hover{background:var(--p7)}
+.b2{border-color:currentColor;background:transparent;color:inherit}.b2:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.bt{background:#fff;color:var(--p9)}.bt:hover{background:#f5e6f2}
+.hero .b2{color:var(--ph)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:28px;min-height:70px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 "League Spartan",sans-serif;letter-spacing:.02em;color:var(--ph)}
+.logo img{height:34px;width:auto}
+.logo .w{display:none}:root[data-theme=dark] .logo .c{display:none}:root[data-theme=dark] .logo .w{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .c{display:none}:root:not([data-theme=light]) .logo .w{display:block}}
+.links{display:flex;gap:26px;font-size:15px;font-weight:500;flex:1}.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ph)}
+.navcta{display:flex;gap:10px;align-items:center}
+.navcta .login{font-size:15px;font-weight:500;text-decoration:none;color:var(--mute);padding:0 8px}
+.menu{display:none;background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font:600 15px Inter,sans-serif}
+/* hero */
+.hero{background:var(--soft);padding-top:clamp(36px,5vw,72px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--grad)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:center;position:relative}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.price{margin-top:20px;font-size:15px;color:var(--mute)}.price b{color:var(--ink);white-space:nowrap}.price a{color:var(--t);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:var(--mute);list-style:none;padding:0}
+.chips li{display:flex;gap:8px;align-items:center}.chips svg{flex:none;color:var(--t)}
+/* evidence card */
+.stage{position:relative}
+.file{background:#fff;color:#22101f;border-radius:18px;padding:22px;border:1px solid #ecd6e8;box-shadow:0 1px 0 #0000000a,0 22px 44px -28px #4d1d4766}
+.fhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.who{display:flex;gap:10px;align-items:center;font-size:14px}.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 13px Inter;color:#fff;flex:none}
+.tag{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.goal{font:700 20px/1.2 "League Spartan",sans-serif;margin:14px 0 4px}
+.bar{height:10px;border-radius:99px;background:#f5e6f2;overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#5b4a58}
+.ev{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.ev li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #f0e2ed;border-radius:10px;font-size:14px}
+.ev small{display:block;color:#5b4a58;font-size:12.5px}
+.ico{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#d6eef8;color:#005d82}
+.loop{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px}
+.loop p{font-size:13px;color:var(--mute);margin-bottom:10px}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.track::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:3px;border-radius:3px;background:var(--grad);opacity:.35}
+.st{position:relative;text-align:center;font-size:12.5px;line-height:1.3;color:var(--mute)}
+.st b{display:block;font:700 15px "League Spartan",sans-serif;color:var(--ink);margin-top:6px;white-space:nowrap}
+.dot{width:28px;height:28px;margin:0 auto;border-radius:50%;background:var(--card);border:2.5px solid var(--line);position:relative;z-index:1;transition:background .3s,border-color .3s}
+.st:nth-child(2) .dot{--c:#923685}.st:nth-child(3) .dot{--c:#7a3d89}.st:nth-child(4) .dot{--c:#594e90}.st:nth-child(5) .dot{--c:#0b6a9c}.st:nth-child(6) .dot{--c:#0073a0}
+.st.on .dot{background:var(--c);border-color:var(--c)}
+.token{position:absolute;top:6px;left:10%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:3px solid #594e90;box-shadow:0 0 0 5px #594e9033;z-index:2;animation:run 7s ease-in-out infinite}
+@keyframes run{0%,8%{left:10%}20%,28%{left:30%}40%,48%{left:50%}60%,68%{left:70%}80%,100%{left:90%}}
+.sample{font-size:12.5px;color:var(--mute);margin-top:12px}
+.logos{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line);padding:22px 0 30px;display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;font-size:14px;color:var(--mute)}
+.logos span{font:700 17px "League Spartan",sans-serif;color:var(--p3);opacity:.9}
+/* pains */
+.pains{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pain{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pain h3{font-size:19px;margin-bottom:6px}.pain p{color:var(--mute);font-size:15px}
+.pain .q{font-size:13px;color:var(--ph);font-weight:600;margin-bottom:10px}
+/* loop explorer */
+.soft{background:var(--soft)}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:40px;position:relative;list-style:none;padding:0}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:23px;height:4px;background:var(--grad);border-radius:4px;opacity:.4}
+.route button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:8px;text-align:center;font-size:14px;font-weight:600;padding:0 2px 6px;border-radius:10px;width:100%}
+.route .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);color:var(--ph);position:relative;z-index:1;transition:.2s}
+.route li:nth-child(n+5) .n{color:var(--t)}
+.route button[aria-selected=true] .n{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 0 0 6px var(--p1)}
+.route button:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.panel{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);align-items:center}
+.panel h3{font-size:27px;margin-bottom:10px}.panel p{color:var(--mute)}
+.panel ul{margin:14px 0 0;padding-left:20px;color:var(--mute)}.panel li{margin:4px 0}
+.shot{background:var(--soft);border-radius:12px;padding:18px;border:1px solid var(--line);font-size:14px}
+.shot>b{font:700 17px "League Spartan",sans-serif}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row span:last-child{font-weight:600;white-space:nowrap}
+.gone{color:var(--mute);font-size:13px;margin-top:18px}
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.mod{padding:24px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:10px}
+.mod .mi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--p1);color:var(--ph)}
+.mod.addon .mi{background:var(--t1);color:var(--t)}
+.mod p{color:var(--mute);font-size:15px}
+.mod .st2{margin-top:auto;font-size:13px;font-weight:600;color:var(--ph)}.mod.addon .st2{color:var(--t)}
+.road{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.road span{border:1px dashed var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
+/* calibration */
+.cal{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.board{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.bh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:14px}
+.bh b{color:var(--ink);font:700 18px "League Spartan",sans-serif}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:230px}
+.col{display:flex;flex-direction:column-reverse;gap:5px;height:100%}
+.pp{border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.25;background:var(--p1);color:var(--ink);display:flex;justify-content:space-between;gap:4px}
+.pp i{font-style:normal;color:var(--t);font-weight:600;white-space:nowrap}
+.pp.flag{background:var(--t1);outline:1.5px solid var(--t)}
+.cl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px;font-size:12.5px;text-align:center;color:var(--mute)}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}.ticks svg{color:var(--t);margin-top:3px}
+/* personas */
+.per{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.pc{border-radius:18px;padding:26px;color:#fff;display:flex;flex-direction:column;gap:12px}
+.pc:nth-child(1){background:#923685}.pc:nth-child(2){background:#594e90}.pc:nth-child(3){background:#0073a0}
+.pc h3{font-size:24px}
+.pc ul{margin:0;padding-left:18px;color:#ffffffe6;font-size:15px}.pc li{margin:4px 0}
+.pc .k{font-size:14px;font-weight:600;color:#fff;opacity:.85}
+/* refusals */
+.nos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:36px;border-top:3px solid;border-image:var(--grad) 1}
+.no{padding:22px 0;border-bottom:1px solid var(--line)}
+.no h3{font-size:19px;display:flex;gap:10px;align-items:baseline}.no h3 svg{flex:none;color:var(--ph)}
+.no p{color:var(--mute);font-size:15px;margin-top:6px;padding-left:28px}
+/* security */
+.sec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.sc{padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--t)}
+.sc:nth-child(odd){border-top-color:var(--p)}
+.sc b{display:block;font:700 23px "League Spartan",sans-serif;color:var(--ink);margin-bottom:6px}
+.sc p{font-size:14.5px;color:var(--mute)}
+/* pricing */
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:40px;align-items:start}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.calc>label,.calc .lbl{font-weight:600;display:block;margin:0}
+.calc .lbl+.lbl-sub{margin-top:2px}
+.hc{display:flex;align-items:center;gap:14px;margin:12px 0 24px}
+.hc input[type=range]{flex:1;accent-color:var(--p);height:44px}
+.hc input[type=number]{width:96px;font:600 16px Inter;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right}
+.adds{display:grid;gap:8px;margin-top:10px}
+.add{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:16px;align-items:center;padding:14px 16px;line-height:1.35;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}
+.add input{width:20px;height:20px;accent-color:var(--p);margin:0;justify-self:center}
+.add>span:nth-child(2){display:grid;gap:3px;font-weight:600}
+.add:has(input:checked){border-color:var(--p);background:color-mix(in srgb,var(--p) 6%,var(--card))}
+.cust{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.cust .lbl-sub{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.qty{display:none;align-items:center;gap:12px;margin:10px 0 0 54px;font-size:14px;color:var(--mute)}
+.qty input{width:80px;font:600 16px Inter;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right}
+.cust:has(#a-cust:checked) .qty{display:flex}
+.once{margin-top:-8px;margin-bottom:22px;padding:14px 16px;border-radius:12px;background:#ffffff14;display:none}
+.once.show{display:block}.once .row{border:0;padding:0}.once small{display:block;color:#d6a0cc;font-size:13px;margin-top:4px}
+@media(max-width:600px){.qty{margin-left:0}.add{column-gap:12px;padding:12px}}
+.add small{color:var(--mute);display:block;font-size:13.5px;font-weight:400}
+.add>span:last-child{white-space:nowrap;font-weight:600;font-size:14px;text-align:right}
+.add>span:last-child small{text-align:right}
+.res{position:sticky;top:94px;background:var(--p9);color:#fff;border-radius:18px;padding:clamp(22px,3vw,34px);overflow:hidden}
+.res::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--grad)}
+.res .plan{font-size:15px;color:#e9c9e3}
+.res .total{font:800 clamp(42px,6vw,64px)/1 "League Spartan",sans-serif;margin:10px 0 4px;white-space:nowrap}
+.res .per2{color:#e9c9e3;font-size:15px}
+.res .rows{margin:22px 0;border-top:1px solid #fff2}
+.res .row{border-color:#fff2}
+.res .note{font-size:13px;color:#d6a0cc;margin-top:14px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.ladder span{font-size:12.5px;padding:5px 9px;border-radius:8px;background:#fff1;color:#e9c9e3;white-space:nowrap}
+.ladder span.on{background:#6fc0e0;color:#2f0f2b;font-weight:600}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:16px 32px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 26px Inter;color:var(--ph)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--mute);padding:0 0 18px;max-width:68ch}
+/* demo */
+.demo{background:var(--p9);color:#fff;position:relative}
+.demo::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--grad)}
+.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.demo .lede{color:#e9c9e3}
+.demo .chips{color:#e9c9e3}.demo .chips svg{color:#6fc0e0}
+form{background:#fff;color:#22101f;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form label{font-size:14px;font-weight:600;display:grid;gap:6px}
+form input,form select{font:16px Inter;padding:11px 12px;border:1.5px solid #d6a0cc;border-radius:10px;width:100%;background:#fff;color:#22101f}
+.consent{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-weight:400 !important;font-size:13.5px !important;color:#5b4a58}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:#923685}
+.err{color:#b3261e;font-size:13px;min-height:1em}
+.done{display:none;text-align:center;padding:30px 10px}.done h3{font-size:26px;margin-bottom:8px}
+/* footer */
+footer{background:var(--p95);color:#d9c5d4;font-size:14.5px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:28px}
+footer .flogo{height:84px;width:auto}
+footer h4{color:#fff;font:700 17px "League Spartan",sans-serif;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{border-top:1px solid #fff2;margin-top:40px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
+/* responsive */
+@media(max-width:980px){.links{display:none}.menu{display:inline-flex;align-items:center}.navcta .login{display:none}
+.nav.open .links{display:flex;flex-direction:column;flex-basis:100%;order:3;padding:6px 0 18px;gap:14px}
+.hero .wrap,.pains,.cal,.pr,.faq,.demo .wrap,.panel{grid-template-columns:minmax(0,1fr)}
+.mods,.per,.nos{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:repeat(3,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}.res{position:relative;top:0}}
+@media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);gap:4px}.route::before{left:23px;right:auto;top:20px;bottom:20px;width:4px;height:auto;background:linear-gradient(180deg,#923685,#594e90,#0073a0)}
+.route button{grid-template-columns:48px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;gap:14px}}
+@media(max-width:600px){.navcta .b1{display:none}.plist,.mods,.per,.nos,.sec,.f2{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols{height:200px}.pp{font-size:11px}.pp i{display:none}.st b{font-size:13px}.st{font-size:11px}.file{padding:16px}.logo{font-size:21px}.logo img{height:30px}}
+@media(prefers-reduced-motion:reduce){.token{animation:none;left:90%}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Alvoraa home">
+      <img class="c" src="alvoraa-mark.png" alt="" width="57" height="34"><img class="w" src="alvoraa-mark-white.png" alt="" width="57" height="34">
+      ALVORAA
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#loop">How it works</a><a href="#product">Product</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="navcta">
+      <a class="login" href="#top">Log in</a>
+      <a class="btn b1" href="#demo">Book a demo</a>
+      <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero band" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Performance reviews your people can trust. <em>Every rating backed by evidence.</em></h1>
+      <p class="lede">Alvoraa is the talent and performance platform for Indian companies of 50 to 1,000 people. Goals, evidence, appraisal, calibration and increments run in one closed loop, from the first goal to the payslip.</p>
+      <div class="ctas"><a class="btn bt" href="#demo">Book a 30-minute demo</a><a class="btn b2" href="#loop">See how it works</a></div>
+      <p class="price">Plans from <b>₹1,999/month</b> for up to 25 employees. <a href="#pricing">See pricing</a></p>
+      <ul class="chips">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>English and Hindi screens</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Geo-fenced attendance</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Built with DPDP in mind</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <div class="file" aria-label="Example goal card with evidence">
+        <div class="fhead">
+          <div class="who"><span class="av" style="background:#923685">RK</span><div><b>Ritika Kulkarni</b><br><span style="color:#5d5163">Dispatch lead, Pune plant</span></div></div>
+          <span class="tag" style="background:#ddf2f8;color:#0d4458">Q3 goal</span>
+        </div>
+        <p class="goal">Bring dispatch errors under 1% of orders</p>
+        <div class="bar"><i style="width:82%"></i></div>
+        <div class="meta"><span>82% achieved, from approved evidence only</span><span>Weight 30%</span></div>
+        <ul class="ev">
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></span><span>Dispatch log, September<small>1.3% → 0.9% error rate · added by Ritika</small></span><span class="tag" style="background:#e3f5ec;color:#0f5c37">Approved</span></li>
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Audit by quality team<small>Spot check of 400 orders · added by Arjun M.</small></span><span class="tag" style="background:#e3f5ec;color:#0f5c37">Approved</span></li>
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span>Customer complaint summary<small>Waiting for manager review</small></span><span class="tag" style="background:#fdf1dc;color:#7a4b00">Pending</span></li>
+        </ul>
+      </div>
+      <div class="loop">
+        <p>Where this evidence goes next</p>
+        <div class="track" id="track">
+          <span class="token" aria-hidden="true"></span>
+          <div class="st"><span class="dot"></span><b>Goal</b>set in April</div>
+          <div class="st"><span class="dot"></span><b>Evidence</b>3 records</div>
+          <div class="st"><span class="dot"></span><b>Rating 4.2</b>calibrated</div>
+          <div class="st"><span class="dot"></span><b>+9%</b>increment</div>
+          <div class="st"><span class="dot"></span><b>Payroll</b>from October</div>
+        </div>
+      </div>
+      <p class="sample">Sample people and figures, for illustration.</p>
+    </div>
+  </div>
+  <div class="wrap logos" aria-label="Customer logos placeholder">
+    <span style="font:500 14px Inter;color:var(--mute);opacity:1">Trusted by teams in manufacturing, distribution and trading</span>
+    <span>Customer logo</span><span>Customer logo</span><span>Customer logo</span><span>Customer logo</span>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="pain-h">
+  <div class="wrap pains">
+    <div>
+      <h2 id="pain-h">Appraisal season shouldn't run on memory and spreadsheets</h2>
+      <p class="lede">If your reviews still live in Excel sheets, email threads and WhatsApp reminders, these will sound familiar.</p>
+    </div>
+    <div class="plist">
+      <div class="pain"><p class="q">"Why did I get a 3?"</p><h3>Ratings nobody can explain</h3><p>Managers rate from what they remember of the last month. Employees see a number with no reason behind it.</p></div>
+      <div class="pain"><p class="q">"Please update your goals"</p><h3>HR chases, managers delay</h3><p>Goals are typed in once in April and updated in a rush in March. HR spends weeks sending reminders.</p></div>
+      <div class="pain"><p class="q">"Send me the final sheet"</p><h3>Increments decided in Excel</h3><p>Ratings leave the system, get edited in a spreadsheet, and come back as letters nobody can trace.</p></div>
+      <div class="pain"><p class="q">"Is this fair across teams?"</p><h3>Calibration without data</h3><p>Leaders argue about people without seeing the work. Strict and lenient managers are never evened out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="loop" aria-labelledby="loop-h">
+  <div class="wrap">
+    <h2 id="loop-h">One closed loop, from the first goal to the payslip</h2>
+    <p class="lede">Most tools stop at the rating and hand the rest to a spreadsheet. Alvoraa carries the decision all the way through, and keeps the record at every step. Pick a step to see what happens.</p>
+    <ol class="route" role="tablist" id="route"></ol>
+    <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="product" aria-labelledby="prod-h">
+  <div class="wrap">
+    <h2 id="prod-h">Everything an HR team of one needs, in one place</h2>
+    <p class="lede">The everyday HR work is included in every plan. Performance, pay and recruitment are add-ons you switch on when you need them.</p>
+    <div class="mods" id="mods"></div>
+    <div class="road"><b style="color:var(--ink)">On our roadmap, not yet available:</b><span>Pulse surveys and eNPS</span><span>360° feedback</span><span>Learning</span><span>WhatsApp HR bot</span><span>AI HR assistant</span></div>
+  </div>
+</section>
+
+<section class="band soft" aria-labelledby="cal-h">
+  <div class="wrap cal">
+    <div>
+      <h2 id="cal-h">Calibrate with the work on the table, not opinions</h2>
+      <p class="lede">See every rating next to the evidence behind it. Spot the manager who rates everyone a 5, and fix it before letters go out.</p>
+      <ul class="ticks">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg><span><b>No forced bell curve.</b> You see the spread; you decide whether it needs to change.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg><span><b>A person decides every rating.</b> Changes need a reason, and the reason is kept.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg><span><b>Flags for thin evidence.</b> A high rating with one record behind it is highlighted for a second look.</span></li>
+      </ul>
+    </div>
+    <div class="board" aria-label="Example calibration board">
+      <div class="bh"><b>Operations, FY 2026–27</b><span>42 people · 3 managers</span></div>
+      <div class="cols" id="cols"></div>
+      <div class="cl"><span>1 · Below</span><span>2</span><span>3 · Meets</span><span>4</span><span>5 · Exceeds</span></div>
+      <p class="sample" style="color:var(--mute)">Sample people. The number on each card is the count of approved evidence records.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="per-h">
+  <div class="wrap">
+    <h2 id="per-h">Made for the three people who decide</h2>
+    <div class="per">
+      <div class="pc"><span class="k">For the HR head</span><h3>Cycles that run without chasing</h3><ul><li>Automatic reminders to managers</li><li>One view of who is late and why</li><li>Letters generated from approved decisions</li></ul></div>
+      <div class="pc"><span class="k">For the founder or MD</span><h3>Know who is really performing</h3><ul><li>Check approvals from your phone</li><li>See performance across plants and branches</li><li>Reward your best people, with reasons</li></ul></div>
+      <div class="pc"><span class="k">For the CFO</span><h3>Pay that follows performance</h3><ul><li>Increment budgets set before the cycle</li><li>Policy rules for every rating band</li><li>Approved changes posted to payroll</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" aria-labelledby="no-h">
+  <div class="wrap">
+    <h2 id="no-h">What Alvoraa will never do</h2>
+    <p class="lede">Buyers ask us what we do with their people's data. Part of the answer is what we refuse to build.</p>
+    <div class="nos" id="nos"></div>
+  </div>
+</section>
+
+<section class="band" id="security" aria-labelledby="sec-h">
+  <div class="wrap">
+    <h2 id="sec-h">Your employee data, handled carefully</h2>
+    <p class="lede">We tell you exactly where your data is and what we hold. We don't claim certificates we don't have yet.</p>
+    <div class="sec">
+      <div class="sc"><b>Hosted in India</b><p>Your data is stored in data centres in India, with daily encrypted backups.</p></div>
+      <div class="sc"><b>Role-based access</b><p>Employees, managers and HR each see only what their role allows, checked on the server.</p></div>
+      <div class="sc"><b>Full audit trail</b><p>Every rating change, approval and letter records who did it and when.</p></div>
+      <div class="sc"><b>DPDP-aware</b><p>Clear notices, purpose-limited data, and a named grievance contact.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <h2 id="pr-h">Simple pricing, based on your headcount</h2>
+    <p class="lede">Every plan includes the full HR platform. Add the modules you need. No setup fee for standard onboarding.</p>
+    <div class="pr">
+      <div class="calc">
+        <label for="hcn">How many employees do you have?</label>
+        <div class="hc"><input type="range" id="hcr" min="5" max="1000" step="5" value="120" aria-label="Employees"><input type="number" id="hcn" min="1" max="5000" value="120"></div>
+        <p class="lbl">Add-on modules <span style="font-weight:400;color:var(--mute)">(per employee per month)</span></p>
+        <div class="adds" id="adds"></div>
+        <div class="cust">
+          <p class="lbl">Made for your company</p>
+          <p class="lbl-sub">Your own attendance rules, approval flows, letters or reports, built and tested for your company. Charged once, not every month.</p>
+          <label class="add" for="a-cust"><input type="checkbox" id="a-cust"><span>Custom rules and workflows<small>For example: plant-specific attendance and late-mark rules, multi-level approvals, a custom MIS report</small></span><span>₹2,500<small>one-time, each</small></span></label>
+          <div class="qty"><label for="a-cust-n">How many rules or workflows?</label><input type="number" id="a-cust-n" min="1" max="50" value="3"></div>
+        </div>
+      </div>
+      <div class="res" aria-live="polite">
+        <p class="plan" id="plan"></p>
+        <p class="total" id="total"></p>
+        <p class="per2" id="per2"></p>
+        <div class="rows" id="rows"></div>
+        <div class="once" id="once"></div>
+        <a class="btn bt" href="#demo" style="width:100%">Get a quote for this plan</a>
+        <div class="ladder" id="ladder"></div>
+        <p class="note">Prices in ₹ per month, before GST. Prototype figures from the internal price list; confirm before publishing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div><h2 id="faq-h">Questions buyers ask us</h2><p class="lede">Something else? Ask us in the demo, or write to hello@alvoraa.example.</p></div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band demo" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div>
+      <h2 id="demo-h">See your own appraisal cycle in Alvoraa</h2>
+      <p class="lede">In 30 minutes we'll set up a sample cycle with your goals and show you how a rating travels from evidence to payroll. No slides.</p>
+      <ul class="chips" style="flex-direction:column;gap:10px">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>We reply within one working day</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Demo in English or Hindi</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>No credit card, no commitment</li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div id="fields" style="display:grid;gap:14px">
+        <div class="f2"><label>Full name<input id="f-name" autocomplete="name" required></label><label>Work email<input id="f-email" type="email" autocomplete="email" required></label></div>
+        <div class="f2"><label>Company<input id="f-co" autocomplete="organization" required></label><label>Phone (optional)<input id="f-ph" type="tel" autocomplete="tel"></label></div>
+        <label>Number of employees<select id="f-size"><option>50–100</option><option selected>101–250</option><option>251–500</option><option>501–1,000</option><option>Under 50</option><option>Over 1,000</option></select></label>
+        <label class="consent"><input type="checkbox" id="f-ok"><span>I agree that Alvoraa may use these details to contact me about a demo, as described in the privacy notice.</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn b1" type="submit">Request my demo</button>
+      </div>
+      <div class="done" id="done"><h3>Thank you</h3><p>In the live site this sends your request to our team. This prototype does not send anything.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" href="#top" style="color:#fff;font-size:26px"><img src="alvoraa-mark-white.png" alt="" width="64" height="38" style="height:38px">ALVORAA</a><p style="margin-top:12px;max-width:34ch">The talent and performance platform for growing Indian companies. A product of AllAboutHR.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#loop">Performance</a></li><li><a href="#loop">Compensation</a></li><li><a href="#product">Core HR</a></li><li><a href="#product">Attendance</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Solutions</h4><ul><li><a href="#per-h">For HR heads</a></li><li><a href="#per-h">For founders</a></li><li><a href="#per-h">For CFOs</a></li><li><a href="#top">Manufacturing</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#top">About</a></li><li><a href="#top">Careers</a></li><li><a href="#demo">Contact</a></li></ul></div>
+      <div><h4>Trust</h4><ul><li><a href="#security">Security</a></li><li><a href="#top">Privacy notice</a></li><li><a href="#top">Terms</a></li><li><a href="#top">Cookie notice</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 AllAboutHR. Alvoraa is a product of AllAboutHR.</span><span>Prototype v3 · not the live site</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const ic={
+ goal:'<path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"/><path d="M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>',
+ doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0z"/>',
+ rupee:'<path d="M6 4h12M6 9h12M9 4c6 0 6 10 0 10H6l9 7"/>',
+ mail:'<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
+ pay:'<path d="M3 7h18v12H3z"/><path d="M3 11h18M7 15h4"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
+ wallet:'<path d="M4 7h15v12H4z"/><path d="M15 13h4M4 7l11-3v3"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const svg=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+
+const steps=[
+ {k:'goal',t:'Goals',h:'Goals that cascade from the business',p:'Company goals break down into team and personal goals, each with a weight and a clear measure.',l:['Cascade from company to plant to person','Weights add up to 100%, checked as you type','Mid-year changes kept with a reason'],r:[['Company: on-time dispatch','95%'],['Pune plant: dispatch errors','under 1%'],['Ritika: weight on this goal','30%']]},
+ {k:'doc',t:'Evidence',h:'Progress moves only when evidence is approved',p:'Employees attach the proof as they go: a report, a log, a customer note. The manager approves it, and only then does the progress bar move.',l:['Attach files, numbers or notes','Manager approves or asks for more','No more typing a percentage from memory'],r:[['Records added this quarter','3'],['Approved by manager','2'],['Progress from approved evidence','82%']]},
+ {k:'star',t:'Appraisal',h:'Ratings written with the record open',p:'When the cycle opens, the manager rates with every approved record on screen. The employee sees the same record.',l:['Self-review and manager review side by side','Evidence shown against each goal','Comments required for top and bottom ratings'],r:[['Self-rating','4.0'],['Manager rating','4.2'],['Evidence records shown','3']]},
+ {k:'scale',t:'Calibration',h:'Leaders even out strict and lenient managers',p:'Department heads see the spread of ratings with the evidence count behind each one, and adjust with a recorded reason.',l:['Spread by manager, team and location','Thin-evidence ratings flagged','Every change keeps who, when and why'],r:[['People in cycle','42'],['Ratings changed','5'],['Changes with reason','5 of 5']]},
+ {k:'rupee',t:'Compensation',h:'Increments follow policy and budget',p:'Set the budget and the increment range for each rating band. Alvoraa proposes, managers adjust within policy, finance approves.',l:['Budget set before the cycle','Range per rating band','Out-of-policy changes need approval'],r:[['Increment budget','₹38.4 lakh'],['Proposed for rating 4.2','+9%'],['Within budget','Yes, ₹1.2 lakh left']]},
+ {k:'mail',t:'Letters',h:'Letters generated from the approved decision',p:'Increment and promotion letters are produced from the approved numbers, in your format, with no copy-paste.',l:['Your letter template and signature','Sent in bulk or one by one','Employees see it in their portal'],r:[['Letters ready','42'],['Sent','40'],['Viewed by employee','36']]},
+ {k:'pay',t:'Payroll',h:'Approved changes posted to payroll',p:'The new salary is posted to payroll from the effective month. Nobody re-types numbers between systems.',l:['Effective date set once','Posted to the payroll module or exported','A full record from goal to salary'],r:[['Effective from','1 October'],['New monthly CTC','₹74,120'],['Posted to payroll','Yes']]}
+];
+const route=document.getElementById('route'),panel=document.getElementById('panel');
+route.innerHTML=steps.map((s,i)=>`<li role="presentation"><button role="tab" id="tab${i}" aria-selected="${i===1}" aria-controls="panel" data-i="${i}"><span class="n">${svg(s.k)}</span>${s.t}</button></li>`).join('');
+const show=i=>{const s=steps[i];
+ route.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ panel.setAttribute('aria-labelledby','tab'+i);
+ panel.innerHTML=`<div><h3>${s.h}</h3><p>${s.p}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="shot"><b>${s.t}: Ritika's record</b>${s.r.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}<p class="gone">Sample figures.</p></div>`};
+route.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+route.addEventListener('keydown',e=>{const cur=steps.findIndex((_,j)=>route.querySelector('#tab'+j).getAttribute('aria-selected')==='true');let n=cur;
+ if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(cur+1)%steps.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(cur+steps.length-1)%steps.length;else return;
+ e.preventDefault();show(n);route.querySelector('#tab'+n).focus()});
+show(1);
+
+const mods=[
+ ['user','Employee records','One record per person: documents, history, reporting lines and confirmations.','Included in every plan'],
+ ['pin','Attendance and shifts','Mobile check-in with geo-fencing for each plant or branch, shifts and corrections.','Included in every plan'],
+ ['cal','Leave','Leave policies per location, approvals on the phone, balances always correct.','Included in every plan'],
+ ['wallet','Expenses','Claims with receipts, approval chains and reimbursement status.','Included in every plan'],
+ ['goal','Performance and goals','Cascaded goals, evidence, appraisal cycles and calibration.','Add-on'],
+ ['rupee','Compensation','Merit cycles, budgets, policy by rating band and letters.','Add-on'],
+ ['pay','Payroll and statutory','Monthly payroll with Indian statutory deductions.','Add-on'],
+ ['doc','Recruitment','Job openings, applicant pipeline and offer letters.','Add-on'],
+ ['star','Employee portal','Every employee sees goals, leave, payslips and letters in English or Hindi.','Included in every plan']
+];
+document.getElementById('mods').innerHTML=mods.map(m=>`<div class="mod${m[3]==='Add-on'?' addon':''}"><span class="mi">${svg(m[0])}</span><h3>${m[1]}</h3><p>${m[2]}</p><span class="st2">${m[3]}</span></div>`).join('');
+
+const ppl=[[['Vikram S.',1]],[['Neha P.',2],['Imran K.',2],['Sunil D.',1]],[['Asha R.',3],['Deepak T.',2],['Farah N.',4],['Rohan B.',3],['Kavya J.',2]],[['Ritika K.',3],['Manoj V.',4],['Pooja L.',5],['Arjun M.',3]],[['Sanjay G.',1,1],['Meera C.',5]]];
+document.getElementById('cols').innerHTML=ppl.map(c=>`<div class="col">${c.map(p=>`<span class="pp${p[2]?' flag':''}" title="${p[2]?'Thin evidence: check before approving':''}">${p[0]}<i>${p[1]}</i></span>`).join('')}</div>`).join('');
+
+const nos=[
+ ['Let AI set a rating','A named, accountable person chooses every rating. Software can show the evidence, never decide.'],
+ ['Read faces, voices or emotions','No emotion detection, voice analysis or facial analysis. Not now, not as an add-on.'],
+ ['Track keystrokes or screens','We measure outcomes, not activity. No passive monitoring feeds performance.'],
+ ['Force a bell curve','You see the spread of ratings. Whether to change it is your decision.'],
+ ['Sell or share your data','Your employee data is used to run your HR, and for nothing else.'],
+ ['Ask you to open your firewall','Integrations connect outward. No inbound rule on your network.']
+];
+document.getElementById('nos').innerHTML=nos.map(n=>`<div class="no"><h3>${svg('x',18)}${n[0]}</h3><p>${n[1]}</p></div>`).join('');
+
+const plans=[['Starter',1,25,1999],['Growth',26,50,2999],['Business',51,100,4999],['Professional',101,250,8999],['Enterprise',251,500,14999],['Enterprise Plus',501,1000,24999]];
+const adds=[['perf','Performance management','Goals, evidence, appraisal, calibration',25,true],['goals','OKR and goal management','Company to personal goal cascade',20,true],['pay','Payroll and statutory','PF, ESI, PT, TDS',25,false],['rec','Recruitment','Openings, pipeline, offers',35,false],['ana','Advanced analytics','Dashboards across sites and teams',20,false]];
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+document.getElementById('adds').innerHTML=adds.map(a=>`<label class="add" for="a-${a[0]}"><input type="checkbox" id="a-${a[0]}" ${a[4]?'checked':''}><span>${a[1]}<small>${a[2]}</small></span><span>${inr(a[3])}</span></label>`).join('');
+const hr=document.getElementById('hcr'),hn=document.getElementById('hcn');
+const calc=()=>{let n=Math.max(1,Math.round(+hn.value||1));const p=plans.find(x=>n>=x[1]&&n<=x[2]);
+ document.getElementById('ladder').innerHTML=plans.map(x=>`<span class="${x===p?'on':''}">${x[0]} · ${x[1]}–${x[2]}</span>`).join('')+`<span class="${p?'':'on'}">Custom · 1,001+</span>`;
+ const cu=document.getElementById('a-cust').checked,cn=Math.min(50,Math.max(1,Math.round(+document.getElementById('a-cust-n').value||1))),once=document.getElementById('once');
+ once.classList.toggle('show',cu);
+ once.innerHTML=cu?`<div class="row"><span>One-time setup: ${cn} custom rule${cn>1?'s or workflows':' or workflow'}</span><span>${inr(cn*2500)}</span></div><small>Paid once, not part of the monthly total. Complex rules are quoted after a short call.</small>`:'';
+ if(!p){document.getElementById('plan').textContent='Enterprise Custom · over 1,000 employees';document.getElementById('total').textContent='Custom quote';document.getElementById('per2').textContent='Volume pricing from ₹40 per employee per month on the platform.';document.getElementById('rows').innerHTML='';return}
+ let rows=[[`${p[0]} platform, up to ${p[2].toLocaleString('en-IN')} people`,p[3]]],sum=p[3];
+ adds.forEach(a=>{if(document.getElementById('a-'+a[0]).checked){const v=a[3]*n;rows.push([`${a[1]} × ${n.toLocaleString('en-IN')}`,v]);sum+=v}});
+ document.getElementById('plan').textContent=`${p[0]} plan · ${p[1]}–${p[2].toLocaleString('en-IN')} employees`;
+ document.getElementById('total').textContent=inr(sum);
+ document.getElementById('per2').textContent=`per month · about ${inr(sum/n)} per employee`;
+ document.getElementById('rows').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${inr(r[1])}</span></div>`).join('')};
+hr.addEventListener('input',()=>{hn.value=hr.value;calc()});
+hn.addEventListener('input',()=>{hr.value=Math.min(1000,Math.max(5,+hn.value||5));calc()});
+document.getElementById('adds').addEventListener('change',calc);
+document.getElementById('a-cust').addEventListener('change',calc);
+document.getElementById('a-cust-n').addEventListener('input',calc);
+calc();
+
+const faqs=[
+ ['Is Alvoraa an HRMS?','It includes what an HRMS does: employee records, leave, attendance, expenses and an employee portal. What sets it apart is what comes after: performance, calibration and pay decisions that are backed by evidence and close into payroll.'],
+ ['We are a 120-person manufacturing company. Is this too much for us?','No. Alvoraa is built for companies of 50 to 1,000 people, often with one HR person. Setup is done with you, and plant staff check in from their phones.'],
+ ['How long does it take to go live?','Most teams run their first leave and attendance month within a few weeks. A first appraisal cycle is planned with you around your review calendar.'],
+ ['Can employees use it in Hindi?','Yes. Employee screens work in English and Hindi.'],
+ ['Do you replace our payroll?','You can use our payroll add-on, or keep your current payroll and receive approved salary changes from Alvoraa.'],
+ ['Where is our data stored?','In data centres in India. Backups are encrypted. We list our sub-processors on the security page.'],
+ ['Can we move from spreadsheets or another tool?','Yes. We import your employee master, leave balances and goals from Excel or from your current system as part of onboarding.']
+];
+document.getElementById('faqs').innerHTML=faqs.map((f,i)=>`<details ${i===0?'open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{e.preventDefault();const err=document.getElementById('err');
+ const v=id=>document.getElementById(id).value.trim();
+ if(!v('f-name')||!v('f-co')){err.textContent='Please add your name and company.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))){err.textContent='Please enter a valid work email.';return}
+ if(!document.getElementById('f-ok').checked){err.textContent='Please tick the box so we can contact you.';return}
+ err.textContent='';document.getElementById('fields').style.display='none';document.getElementById('done').style.display='block'});
+
+const nav=document.querySelector('.nav'),mb=document.getElementById('menu');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+
+const sts=[...document.querySelectorAll('#track .st')];let k=0;
+const tick=()=>{sts.forEach((s,i)=>s.classList.toggle('on',i<=k));k=(k+1)%sts.length};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){tick();setInterval(tick,1400)}else sts.forEach(s=>s.classList.add('on'));
+}
+</script>
+</body>
+</html>
